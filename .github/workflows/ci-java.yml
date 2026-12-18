@@ -1,0 +1,53 @@
+# Workflow réutilisable : compilation, tests et couverture d'un service Spring Boot.
+# Appelé par .github/workflows/ci.yml de chaque dépôt de service.
+name: CI Java
+
+on:
+  workflow_call:
+    inputs:
+      java-version:
+        description: Version de Java
+        type: string
+        default: "21"
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vérifier la présence du pom.xml
+        id: pom
+        run: |
+          if [ -f pom.xml ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Pas encore de pom.xml : build ignoré"
+          fi
+
+      - uses: actions/setup-java@v4
+        if: steps.pom.outputs.present == 'true'
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+          cache: maven
+
+      # verify lance les tests unitaires, les tests d'intégration (Testcontainers,
+      # Docker est disponible sur ubuntu-latest) et le contrôle JaCoCo du pom.
+      - name: Compilation, tests et couverture
+        if: steps.pom.outputs.present == 'true'
+        run: mvn -B -ntp verify
+
+      - name: Rapports de tests et de couverture
+        if: always() && steps.pom.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports
+          path: |
+            target/surefire-reports/
+            target/failsafe-reports/
+            target/site/jacoco/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,24 @@
+name: Story technique
+description: CI/CD, Docker, Azure, tests, qualité (stories T01 à T09 ou nouvelle tâche technique)
+title: "TXX · "
+labels: ["technique"]
+body:
+  - type: textarea
+    id: objectif
+    attributes:
+      label: Objectif
+      value: En tant que « DEV » je dois être capable de … afin de …
+    validations:
+      required: true
+  - type: textarea
+    id: travail
+    attributes:
+      label: Travail à faire
+      placeholder: "- [ ] …"
+  - type: textarea
+    id: termine
+    attributes:
+      label: Comment vérifier que c'est terminé
+      placeholder: "Ex. une pull request avec un test en échec ne peut pas être fusionnée"
+    validations:
+      required: true

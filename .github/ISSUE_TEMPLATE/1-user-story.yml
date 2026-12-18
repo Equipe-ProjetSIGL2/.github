@@ -1,0 +1,60 @@
+name: User story
+description: Une story fonctionnelle du backlog, détaillée jusqu'à la Definition of Ready
+title: "XXX · "
+labels: ["story"]
+body:
+  - type: markdown
+    attributes:
+      value: Remplace XXX dans le titre par l'identifiant de la story (ex. C06). Le même identifiant sert pour la branche, les tests et le cahier de recette.
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      value: En tant que « … » je dois être capable de … afin de …
+    validations:
+      required: true
+  - type: dropdown
+    id: priorite
+    attributes:
+      label: Priorité MoSCoW
+      options: [Must, Should, Could]
+    validations:
+      required: true
+  - type: textarea
+    id: regles
+    attributes:
+      label: Règles métier
+      placeholder: "- La somme des taux d'affectation ne peut dépasser 100 %"
+  - type: textarea
+    id: maquette
+    attributes:
+      label: Maquette
+      description: Colle une capture ou un lien vers l'écran.
+  - type: textarea
+    id: donnees
+    attributes:
+      label: Données et services concernés
+      value: |
+        - Client React :
+        - API :
+        - Événements publiés ou consommés :
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      value: |
+        **Scénario 1**
+        Étant donné …
+        Quand …
+        Alors …
+    validations:
+      required: true
+  - type: checkboxes
+    id: dor
+    attributes:
+      label: Definition of Ready
+      options:
+        - label: Règles métier écrites
+        - label: Maquette jointe
+        - label: Critères d'acceptation écrits
+        - label: Estimée en Planning Poker (13 points au plus)

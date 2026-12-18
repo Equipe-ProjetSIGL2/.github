@@ -1,0 +1,33 @@
+name: Anomalie
+description: Un comportement faux constaté en local ou en recette
+title: "Bug · "
+labels: ["bug"]
+body:
+  - type: input
+    id: story
+    attributes:
+      label: Story concernée
+      placeholder: C06
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes pour reproduire
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Résultat attendu et résultat obtenu
+    validations:
+      required: true
+  - type: dropdown
+    id: env
+    attributes:
+      label: Environnement
+      options: [Local (Docker Compose), Recette Azure, Production Azure]
+    validations:
+      required: true
